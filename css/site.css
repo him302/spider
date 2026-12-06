@@ -8,7 +8,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  scrollbar-width: none;            /* the page still scrolls; the bar is just hidden */
+}
+html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--bg);
