@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Coil — Chrome Spider</title>
+  <meta name="description" content="An experimental 3D experience: a polished steel spider that travels through the page." />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="modulepreload" href="node_modules/three/build/three.module.js" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- One fixed WebGL stage behind every section; the spider travels through it. -->
+  <div class="stage" aria-hidden="true">
+    <canvas data-canvas></canvas>
+  </div>
+  <!-- First paint: a white sheet of paper over everything while the 3D scene loads.
+       Once the spider is ready the WebGL paper (js/paper.js) takes over and is torn open. -->
+  <div class="paper-cover" aria-hidden="true">
+    <span class="loader"></span>
+  </div>
+  <!-- Editorial layer: frames, connector lines and labels synced to the journey (built by js/editorial.js). -->
+  <div class="ed" data-editorial aria-hidden="true"></div>
+  <p class="no-webgl-msg">This experience needs WebGL 2.</p>
+
+  <!-- Empty sections give the page its scroll length: scrolling flies the camera through the web world. -->
+  <main>
+    <section class="sec sec--hero" aria-label="Chrome spider">
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec" aria-hidden="true"></section>
+    <section class="sec sec--end" aria-hidden="true"></section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
